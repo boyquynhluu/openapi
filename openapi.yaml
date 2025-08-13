@@ -1,0 +1,103 @@
+openapi: 3.0.3
+info: 
+  title: Orders API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /orders:
+    post:
+      tags: [Orders]
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+  /orders/{id}:
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderResponse'
+        '404': { description: Not Found }
+  /users:
+    post:
+      tags: [Users]
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+  /users/{id}:
+    get:
+      tags: [Users]
+      operationId: getUser
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404': { description: Not Found }
+components:
+  schemas:
+    # ----- Orders -----
+    OrderRequest:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId: { type: string }
+        quantity:  { type: integer, minimum: 1 }
+    OrderResponse:
+      type: object
+      properties:
+        id:     { type: string }
+        status: { type: string, enum: [CREATED, FAILED] }
+
+    # ----- Users -----
+    UserRequest:
+      type: object
+      required: [userId, fullName, sex]
+      properties:
+        userId: { type: integer, minimum: 1 }
+        fullName: { type: string, minimum: 30 }
+        sex: { type: boolean, minimum: 1 }
+    UserResponse:
+      type: object
+      properties:
+        id:     { type: integer }
+        status: { type: string, enum: [CREATED, FAILED] }
